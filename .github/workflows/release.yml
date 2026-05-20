@@ -1,0 +1,60 @@
+name: Release ABIs
+
+# Publishes the compiled ABI bundle as a GitHub Release asset on every
+# semver tag. Downstream consumers (greengpu-backend) pin a version and
+# pull the artefacts via `make pull-contracts`.
+#
+# Actual on-chain deployments are NOT automated here — that requires a
+# funded private key and is irreversible. Deploy from a workstation with
+# `npx hardhat run scripts/deploy-and-export.ts --network nova-cidade`,
+# then attach the resulting addresses.json to the release manually (or
+# wire a separate workflow_dispatch job once the deploy key is in a
+# secure secrets store).
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  release-abis:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile contracts
+        run: npx hardhat compile
+
+      - name: Run test suite (gate release on green tests)
+        run: npx hardhat test
+
+      - name: Export ABIs
+        run: npx hardhat run scripts/export-abis.ts
+
+      - name: Bundle ABIs
+        run: |
+          mkdir -p dist
+          tar -czf dist/abis-${{ github.ref_name }}.tar.gz -C exports abis
+          ls -la dist/ exports/abis/
+
+      - name: Create GitHub Release with assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          generate_release_notes: true
+          files: |
+            dist/abis-${{ github.ref_name }}.tar.gz
+            exports/abis/EnergyLedger.json
+            exports/abis/ComputeRegistry.json
+            exports/abis/GreenComputeCertificate.json
