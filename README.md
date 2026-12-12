@@ -137,10 +137,10 @@ git push --delete origin v0.4.0
 
 | Field | Value |
 |---|---|
-| RPC URL          | `https://testnet.novaims.unl.pt` (public IP `193.136.119.39`, internal `10.10.2.57`) |
+| RPC URL          | `https://wattswap.novaims.unl.pt` (public IP `193.136.119.39`, internal `10.10.2.57`) |
 | Chain ID         | `93735000855` |
-| Explorer         | `https://testnet.explorer.novaims.unl.pt` |
-| Faucet           | `https://testnet.explorer.novaims.unl.pt/faucet` |
+| Explorer         | `https://wattswap.novaims.unl.pt` |
+| Faucet           | `https://wattswap.novaims.unl.pt/faucet` |
 | Gas price (set)  | `100_000` wei (0.0001 gwei) — Nova Cidade is effectively gas-free but Hardhat's estimator misbehaves on Orbit chains |
 | Gating          | Internal to NOVA IMS — public IP is hairpin-blocked from inside the campus network. See `greengpu-backend` README for the dual-IP routing trick. |
 

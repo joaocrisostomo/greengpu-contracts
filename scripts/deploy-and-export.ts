@@ -127,9 +127,9 @@ async function main() {
   if (network.name === "nova-cidade") {
     console.log("");
     console.log("Block-explorer URLs:");
-    console.log(`  EnergyLedger            : https://testnet.explorer.novaims.unl.pt/address/${ledgerAddr}`);
-    console.log(`  ComputeRegistry         : https://testnet.explorer.novaims.unl.pt/address/${registryAddr}`);
-    console.log(`  GreenComputeCertificate : https://testnet.explorer.novaims.unl.pt/address/${gccAddr}`);
+    console.log(`  EnergyLedger            : https://wattswap.novaims.unl.pt/address/${ledgerAddr}`);
+    console.log(`  ComputeRegistry         : https://wattswap.novaims.unl.pt/address/${registryAddr}`);
+    console.log(`  GreenComputeCertificate : https://wattswap.novaims.unl.pt/address/${gccAddr}`);
   }
   console.log("Done.");
 }

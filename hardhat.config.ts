@@ -19,7 +19,7 @@ const config: HardhatUserConfig = {
       chainId: 84532,
     },
     "nova-cidade": {
-      url: process.env.NOVA_RPC_URL ?? "https://testnet.novaims.unl.pt",
+      url: process.env.NOVA_RPC_URL ?? "https://wattswap.novaims.unl.pt",
       // Funded oracle account from Phase 0 (.oracle-keypair, gitignored).
       // The Makefile target `deploy-nova-cidade` exports this from .env
       // before invoking hardhat.
